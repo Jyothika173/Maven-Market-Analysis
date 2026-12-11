@@ -113,7 +113,3 @@ The matrix is set to not filter the treemap (edit interactions), so country tota
 
 ## Skills Demonstrated
 Power Query data cleaning · Data modeling (star/snowflake schema) · DAX (iterators, time intelligence, CALCULATE) · KPI design · Conditional formatting · Dashboard interactivity
-
-## Credits
-Dataset and project brief: Maven Analytics.
-Built by <Your Name> · <LinkedIn link>
