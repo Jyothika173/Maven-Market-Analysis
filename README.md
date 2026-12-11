@@ -1,14 +1,21 @@
-# Maven Market: Performance Dashboard (Power BI)
+# Maven Market: Topline Performance Dashboard (Power BI)
 
 An end-to-end Power BI project built on the Maven Market retail dataset. It covers the full workflow: data cleaning in Power Query, a star/snowflake data model, DAX measures, and a one-page executive dashboard.
 
 ![Maven Market Dashboard](Mavens_dashboard.png)
 
+## Dataset Overview
+- **Period:** January 1997 to December 1998 (the dashboard is filtered to 1998)
+- **Fact tables:** Transactions, Returns
+- **Dimension tables:** Customers, Products, Stores, Regions, Calendar
+- **Note:** "Current month" on the dashboard means the latest month in the data (December 1998), not today's month.
+
 ## Business Questions
-- How are transactions, profit and returns this month compared with last month?
-- Which product brands drive the most transactions and profit?
-- Which stores and countries generate the most sales?
-- Is weekly revenue trending towards its target?
+1. How are transactions, profit and returns this month compared with last month?
+2. Which product brands drive the most transactions and profit?
+3. Which brands have the highest margins and the highest return rates?
+4. Which countries and store cities generate the most transactions?
+5. Is revenue trending towards its target?
 
 ## Tools
 - Power BI Desktop
@@ -27,10 +34,8 @@ An end-to-end Power BI project built on the Maven Market retail dataset. It cove
 
 ### 2. Data Model
 - **Schema:** star schema with a snowflake extension (`Stores` → `Regions`).
-- **Fact tables:** `Transaction_data`, `Returns_data`
-- **Dimension tables:** `Customers`, `Products`, `Stores`, `Regions`, `Calendar`
 - All 9 relationships are many-to-one with single-direction filters.
-- `Transaction_data` connects to `Calendar` on `transaction_date` (active) and `stock_date` (inactive).
+- `Transaction_data` connects to `Calendar` on `transaction_date` (active) and `stock_date` (inactive, used only when needed).
 - Fact tables connect only through shared dimensions, never directly to each other.
 - Hid foreign keys from Report view, formatted dates and currency, and set geographic data categories (City, State, Country, Postal Code, Address) for the map.
 
@@ -82,11 +87,16 @@ Also built: `All Transactions`, `All Returns`, `Unique Products`, and Last Month
 The matrix is set to not filter the treemap (edit interactions), so country totals stay visible.
 
 ## Key Insights
-- **Latest month:** 18,325 transactions (+5.69% vs last month), $71,682 profit (+5.61%) and 496 returns (about 2.9% above last month's 482).
+- **Latest month:** 18,325 transactions (vs 17,339 last month), $71,682 profit (vs $67.87K) and 496 returns (vs 482).
 - **Top brands:** Hermanos, Ebony, Tell Tale and Tri-State lead on transactions (each above 5,000). The top 30 brands average a profit margin of around 60% and a return rate of about 1%.
 - **Geography:** the USA has the largest share of transactions, followed by Mexico, then Canada.
 - **Revenue vs target:** revenue is about $120K against a $119K target, so the 5% growth target was met.
-- **Seasonality:** weekly revenue is fairly steady, with a clear spike in late 1998.
+- **Trend:** weekly revenue is fairly steady through 1998, with a clear spike in late 1998.
+
+## Notes
+- `Current Age` and `Years_Since_Remodel` use `TODAY()`, so their values change over time.
+- The `stock_date` relationship is inactive by design, so `transaction_date` drives all date filtering.
+- Matrix totals reflect the top 30 brands only, not the whole company.
 
 ## How to Use
 1. Download `MavenMarket_Report.pbix`.
@@ -97,9 +107,13 @@ The matrix is set to not filter the treemap (edit interactions), so country tota
 ```
 ├── MavenMarket_Report.pbix
 ├── Mavens_dashboard.png
-├── data/            # source CSV files
+├── data/            # source CSV files (remove if not sharing)
 └── README.md
 ```
 
 ## Skills Demonstrated
-Power Query data cleaning · Data modeling (star/snowflake schema) · DAX (iterators, time intelligence, CALCULATE) · KPI design · Conditional formatting · Dashboard interactivity.
+Power Query data cleaning · Data modeling (star/snowflake schema) · DAX (iterators, time intelligence, CALCULATE) · KPI design · Conditional formatting · Dashboard interactivity
+
+## Credits
+Dataset and project brief: Maven Analytics.
+Built by <Your Name> · <LinkedIn link>
