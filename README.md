@@ -1,4 +1,4 @@
-# Maven Market: Topline Performance Dashboard (Power BI)
+# Maven Market: Performance Dashboard (Power BI)
 
 An end-to-end Power BI project built on the Maven Market retail dataset. It covers the full workflow: data cleaning in Power Query, a star/snowflake data model, DAX measures, and a one-page executive dashboard.
 
